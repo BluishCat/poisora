@@ -34,7 +34,7 @@ if not (Path(toc_dir) / "PYZ-00.toc").exists():
 
 # --- modules actually bundled ---------------------------------------------
 mods = set()
-for toc in ("PYZ-00.toc", "PKG-00.toc"):
+for toc in ("PYZ-00.toc", "PKG-00.toc", "COLLECT-00.toc"):
     p = Path(toc_dir) / toc
     if not p.exists():
         continue

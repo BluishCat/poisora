@@ -22,6 +22,11 @@ except Exception:
 # Add current directory to path so api, models, ui modules can be imported
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+# 自己更新の最終段階（新しい版が旧ファイルを置き換える）。画面は出さないので重い import の前に分岐する
+if __name__ == "__main__" and "--finish-update" in sys.argv:
+    from utils import updater as _updater
+    sys.exit(_updater.run_finisher(sys.argv))
+
 from api.bluesky_api import BlueskyClientWrapper
 from models.post import Post
 from models.tab import TimelineTabModel
@@ -379,21 +384,15 @@ class BlueskyApp:
                 break # Exit application
 
 def _cleanup_update_leftovers():
-    """前回の自己更新で残った Poisora.exe.old などを消す。
-    直前まで旧プロセスが掴んでいることがあるので、少し待ちながら数回試す。"""
+    """前回の自己更新で残った旧ファイルや展開先を消す。
+    直前まで旧プロセス・置き換え役のプロセスが掴んでいることがあるので、少し待ちながら数回試す。"""
     if not updater.can_self_update():
         return
 
     def worker():
         import time
         for _ in range(10):
-            updater.cleanup_leftovers()
-            exe = os.path.abspath(sys.executable)
-            folder, base = os.path.dirname(exe), os.path.basename(exe)
-            try:
-                if not any(n.startswith(base + ".") for n in os.listdir(folder)):
-                    return
-            except OSError:
+            if updater.cleanup_leftovers():
                 return
             time.sleep(2)
 
@@ -408,6 +407,8 @@ if __name__ == "__main__":
         app.run()
         if app.restart_requested:
             updater.restart_app()
+        else:
+            updater.finish_pending_on_exit()
     except Exception as e:
         import TkEasyGUI as eg
         eg.popup(f"Fatal error: {traceback.format_exc()}", title="Error")

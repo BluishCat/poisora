@@ -3860,7 +3860,7 @@ class MainWindow:
                 pass
 
     def _finish_update(self, window, data):
-        """ダウンロード済みの exe に置き換える。今すぐ再起動するなら True。"""
+        """ダウンロード済みの新しい版への置き換えを予約する（終了時に実行）。今すぐ再起動するなら True。"""
         self._close_progress_dialog()
         self._update_busy = False
         try:

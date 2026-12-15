@@ -4,6 +4,9 @@ import os
 import sys
 
 IS_WINDOWS = sys.platform == 'win32'
+# 通常は onedir（起動が速い。dist/Poisora/ に Poisora.exe + _internal）。
+# POISORA_ONEFILE=1 で exe 1個の版（v0.9.x 以前の自己更新が取り込める移行用の zip に使う）
+ONEFILE = os.environ.get('POISORA_ONEFILE') == '1'
 
 # pyinstaller をどのディレクトリから起動してもアプリ側モジュールを解決できるようにする
 sys.path.insert(0, SPECPATH)
@@ -73,12 +76,11 @@ a = Analysis(
 )
 pyz = PYZ(a.pure)
 
+_exe_parts = [pyz, a.scripts] + ([a.binaries, a.datas] if ONEFILE else [])
 exe = EXE(
-    pyz,
-    a.scripts,
-    a.binaries,
-    a.datas,
+    *_exe_parts,
     [],
+    exclude_binaries=not ONEFILE,
     name='Poisora',
     debug=False,
     bootloader_ignore_signals=False,
@@ -96,3 +98,5 @@ exe = EXE(
     # exe のアイコン（.ico は Windows 用。assets/ は scripts/gen_icon.py で生成）
     icon=os.path.join(SPECPATH, 'assets', 'poisora.ico') if IS_WINDOWS else None,
 )
+if not ONEFILE:
+    coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=True, upx_exclude=[], name='Poisora')
