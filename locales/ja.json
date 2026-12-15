@@ -176,6 +176,8 @@
   "update.err.not_exe": "展開した更新ファイルが実行ファイルではありません。",
   "update.err.replace": "現在の exe を置き換えられませんでした: {error}\nフォルダーへの書き込み権限を確認してください。",
   "update.err.place": "新しい exe を配置できませんでした: {error}",
+  "update.err.bad_package": "更新用の zip の中身が正しくありません。",
+  "update.err.finish": "更新を完了できませんでした: {error}\n元のバージョンのまま起動します。",
   "about.title": "バージョン情報",
   "about.subtitle": "Bluesky クライアント",
   "about.open_github": "GitHub を開く",

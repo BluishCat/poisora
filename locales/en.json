@@ -176,6 +176,8 @@
   "update.err.not_exe": "The extracted update file isn't an executable.",
   "update.err.replace": "Couldn't replace the current exe: {error}\nPlease check that you can write to the folder.",
   "update.err.place": "Couldn't put the new exe in place: {error}",
+  "update.err.bad_package": "The update zip doesn't contain a valid package.",
+  "update.err.finish": "Couldn't finish the update: {error}\nStarting the previous version.",
   "about.title": "About",
   "about.subtitle": "Bluesky client",
   "about.open_github": "Open GitHub",
